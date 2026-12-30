@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivienda de 180 m²</title>
+<meta name="claude:search" content="Plano en 3D de una vivienda de 180 m² en una planta, con 4 dormitorios. Se gira la maqueta, se pasea por dentro, se cambia la hora del sol y se consulta la planta acotada y la superficie de cada estancia. Fondo azul de plano técnico y maqueta blanca. También: plano de casa, visor 3D, floor plan, house plan.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1734);--ink:light-dark(#10214d,#e9efff);--sua:light-dark(#51608a,#a9b8e0);--linea:light-dark(#cdd6ec,#2c3d6e);--muro:light-dark(#10214d,#e9efff);--mad:light-dark(#f7efe0,#1b2a55);--gres:light-dark(#e3ecfa,#223668);--sel:light-dark(#ffd84a,#8a6d00);--azul:#2456c8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"DIN Alternate","Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+#visor{background:var(--azul);color:#fff}
+header{padding:20px max(16px,3vw) 14px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0;font-weight:700}header p{margin:0;font-size:17px}
+#escena{position:relative;height:clamp(380px,66vh,760px)}#lienzo{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#aviso{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;margin:0}
+#ayuda{position:absolute;left:max(16px,3vw);bottom:12px;margin:0;background:#10214dcc;padding:4px 10px;border-radius:6px;font-size:14px;pointer-events:none;max-width:62%}
+#andar{position:absolute;right:max(16px,3vw);bottom:12px;display:grid;grid-template-columns:repeat(3,48px);gap:4px}
+#andar button{height:48px;border:0;border-radius:8px;background:#10214dcc;color:#fff;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}#andar button:first-child{grid-column:2}#andar button:nth-child(2){grid-column:1}
+#mandos{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px max(16px,3vw);background:#10214d}
+.vistas{display:flex;flex-wrap:wrap;gap:4px}.vistas button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:#fff;font-weight:600}.vistas button:hover{background:#ffffff1f}.vistas button[aria-pressed=true]{background:#ffd84a;color:#10214d}
+#mandos label{display:flex;gap:8px;align-items:center;min-height:44px}#mandos input{accent-color:#ffd84a}input[type=checkbox]{width:20px;height:20px}#hora{width:130px}#reloj{width:3.2em}
+section.hoja{max-width:1320px;margin:auto;padding:clamp(28px,4vw,52px) max(16px,3vw);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:start}
+h2{font-size:28px;line-height:1.1;margin:0 0 12px}.scroll{overflow-x:auto}
+.planta{display:block;width:100%;min-width:680px;height:auto;font-family:inherit}
+.planta text{fill:var(--ink);text-anchor:middle}.rot{font-size:23px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round;pointer-events:none}.rot tspan{font-weight:400;font-size:21px}.num{font-size:23px}.est rect{shape-rendering:crispEdges}
+.muro{fill:var(--muro)}.claro{fill:var(--bg);stroke:var(--muro)}.madera{fill:var(--mad)}.gres{fill:var(--gres)}.est{cursor:pointer}.est.sel rect{fill:var(--sel)}
+.fino,.tenue,.cota,.tic,.hoja,.norte circle{fill:none;stroke:var(--ink);stroke-width:1.5}.tenue{opacity:.35}line.hoja{stroke-width:4}.cota{stroke-width:1}.tic{stroke-width:2.5}.vidrio{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.norte path{fill:var(--ink)}
+.mueble{fill:var(--bg);fill-opacity:.65;stroke:var(--sua);stroke-width:1.5}.muebles{pointer-events:none}.vacia .muebles{display:none}
+dl{display:flex;gap:28px;margin:0 0 14px}dt{color:var(--sua)}dd{margin:0;font-size:32px;font-weight:700;line-height:1.1}
+#lista{list-style:none;margin:0;padding:0}#lista button{width:100%;min-height:44px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:6px 8px;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea)}#lista b{font-weight:600;font-variant-numeric:tabular-nums}#lista i{grid-column:1/-1;height:5px;background:var(--azul)}#lista button:hover{background:var(--gres)}#lista [aria-pressed=true]{background:var(--sel)}
+.nota{color:var(--sua);font-size:15px;margin:14px 0 0;max-width:68ch}
+@media(max-width:900px){section.hoja{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vistas button{padding:0 11px}#escena{height:58vh}}
+@page{size:420mm 297mm;margin:0}
+</style></head><body>
+<div id="visor">
+<header><h1>Vivienda de 180 m²</h1><p>Una planta de 15 × 12 m, con 4 dormitorios, 2 baños y aseo</p></header>
+<div id="escena"><canvas id="lienzo" aria-label="Modelo 3D de la vivienda"></canvas><p id="aviso" hidden>Este navegador no puede mostrar gráficos 3D. Tienes la planta acotada y las superficies más abajo.</p><p id="ayuda"></p>
+<div id="andar" hidden><button data-k="ade" aria-label="Avanzar">↑</button><button data-k="izq" aria-label="Girar a la izquierda">←</button><button data-k="atr" aria-label="Retroceder">↓</button><button data-k="der" aria-label="Girar a la derecha">→</button></div></div>
+<div id="mandos"><div class="vistas" role="group" aria-label="Vista"><button data-vista="maqueta">Maqueta</button><button data-vista="cenital">Desde arriba</button><button data-vista="exterior">Exterior</button><button data-vista="paseo">Pasear</button></div>
+<label><input type="checkbox" id="muebles" autocomplete="off" checked>Muebles</label><label><input type="checkbox" id="rotulos" autocomplete="off" checked>Nombres</label>
+<label>Sol <input type="range" id="hora" autocomplete="off" min="8" max="19" value="13"><span id="reloj">13:00</span></label></div>
+</div>
+<section class="hoja"><div><h2>Planta acotada</h2><div class="scroll" id="plano"></div><p class="nota">Cotas en metros. Las cotas parciales van a eje de tabique y las totales, a cara exterior de fachada.</p></div>
+<div><h2>Superficies</h2><dl><div><dt>Construida</dt><dd>180 m²</dd></div><div><dt>Útil</dt><dd id="util"></dd></div></dl><ul id="lista"></ul>
+<p class="nota">La terraza sur, de 45 m², no se cuenta en los 180 m². Es un anteproyecto orientativo: para construir hace falta un proyecto firmado por un arquitecto.</p></div></section>
+<script>__CODIGO__</script></body></html>
